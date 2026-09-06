@@ -1,0 +1,16 @@
+.cart-image {
+  width: 100px;
+  height: 100px;
+  object-fit: contain;
+  background-color: white;
+  padding: 5px;
+  border-radius: 6px;
+}
+
+.review-form {
+  min-width: 180px;
+}
+
+table td {
+  vertical-align: middle;
+}

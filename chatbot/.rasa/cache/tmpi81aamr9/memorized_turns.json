@@ -1,0 +1,16 @@
+{
+  "lookup": {
+    "eJyLrq6NBQAEOAGx": "action_listen",
+    "eJyLrq7VUaguKEoti09MLsnMz7NSqIYw4vMSc1OtFKCcnMziktQ8oNrS4tQioJrMPCC3xEqhKBXIL0uNL8mvrK2NBQCYMh4l": "action_extract_toy",
+    "eJyLrq7VUaguKEoti09MLsnMz7NSqIYw4vMSc1OtFKCcnMziktQ8oNrS4tQioJrMPCC3xEqhKBXIL0uNL8mvrCXOpNSKkiIgE6wDv3GxAJjLPMA=": "utter_ask_quantity",
+    "eJyljEEKgDAMBL/SB/iCfkUkFMmhqFHTbVGKfzeodwVvM7A7bT0aVxflQqFHnMW7egNJmNi7R8aYwGLbnFhtE8UU3imbFybM+/GtxBvU8Hr8yWWAlUIaaM1BEPGW604RLVt4": "action_listen",
+    "eJylj9EJwzAMBVfxAJ3Aq5QiRNCHSSqn8nNIMN69Iu0ABv+9g9OBnq0/QttNDuIFKWsM7TdI+S0x/GFLBaLu1iLmTlJHxGDifAghX32sJCfM530xk6uAGHFZ6VNZkTCXG/qTb2fJVdH76wtx8Xpv": "action_select_quantity",
+    "eJylj0EKwzAMBL/iB/QF/koJRoQ9mKRyK69Di8nfK9Jeeqohtx1YDdpr3y+h3w1bkpm5aAz9E5LKDTF8Yc2VUO+2CvNOVkfGYHDekFhe+5gJT5rH4+KMrpGwJHVJjybKzHO6oZ1ydObSlIO+ihU+9t+LP+LpDQKtnTU=": "action_list_reservation",
+    "eJylj0EKAjEUQ6/SA3iCXkXk8xmyKI6/2qaDUubufkcX7qzMLoHkkRz7egj9WrCITkzZYuhvIaYXxPAxc6qEebZVFM8kc8sYCtwvEObHOkbCncXl1tiDaySKaD3LrakxcR9u6KdumSk34yCvYoaf/TXxf/BrqHyVh8inJ220wGo=": "utter_confirm_reservation",
+    "eJytkFEKwkAMRK+yB/AEexWREJYIwTar2WxRlt7d2PbDP7fUvxmYeUxybvMptLvSBJiMs8TQVgGCI8WwmYGLkXi2FlLPsLi1GJTcTwSWX3MfiZ6mLpfGEVw1IwUsN3hUFGM7huu6E5dMylWsk1doID/218T94M9Q+Cr/gbx+NGW5so672Zc3CYTkhw==": "action_listen",
+    "eJytkdENwjAMRFfJAEzQVRCyonBIEa0DjlOBou6OafvBX4PaP590fjqfz3U6ufoQjOSDxsSdq8tA7Ad0bhV9zAo2b8kQ80Q2qZ0TmB5Bmt5TGwkvFRvnjT24ogohn+/0LJ416j5c051+9oRUWBt5GT3s2K2I/4O/Qeln+QDy0mhIfIsyHMzeqPcKtg9dPjU+/fQ=": "utter_reservation_canceled",
+    "eJytkVEKwjAMhq/SA3iCXkUkhC5CcUs1TYdSdnfj5oM+yCrbW3748yX5c6zTwdWr0AgYNCb2ri4FMA7k3Vv0MSuxeUsmMU9kk+qdkOmRQNNjaiPRXcXKuWMLrqiSAOYL3AqyRt2Ga7oTZ09IhbWRl6knO3Ztxf/Br0Xho3kH8pJoSHyOMuzMXom3I258+Ndk5GD5dr94pydwaBzX": "action_listen",
+    "eJytkNEJwzAMRFfxAJ3Aq5QihFHANJFbWQ4txrtXSfrRv7gkfzo4Pd3pWtvF1YfQDBg0JvaubgMwTuTdV4wxK7F5SyYxT2ST6p2Q6ZlA07v1keilYuO6cQRXVEkA8x2eBVmjHsN19cTVE1Jh7eRlGsnK7kX8H7wEhZ/lE8jbR0PiIcp0MnvnvTgsN1u7fQAx2f65": "action_create_reservation",
+    "eJytkGEKwjAMha/SA3iCXkUkhJJBcUs1TYdSdnezTcFfrrL9y4OXL+/lXKeTqzehETBoTOxdXQdgHMi7t+hjVmLzlkxinsgm1Tsh0yOBpufURqKHio3Lxh5cUSUBzFe4F2SNug/X1BMXT0iFtZGXqScruxXxf/AcFL6WDyCvHw2JuyjDweyN92I332yEBCFU+h3wA7y8AMHCHfA=": "action_listen"
+  }
+}

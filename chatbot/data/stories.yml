@@ -1,0 +1,30 @@
+version: "3.1"
+
+stories:
+  - story: Uspešna rezervacija igračke
+    steps:
+      - intent: reserve_toy
+      - action: action_extract_toy
+      - action: utter_ask_quantity
+
+      - intent: reservation_count
+      - action: action_select_quantity
+      - action: action_list_reservation
+      - action: utter_confirm_reservation
+
+      - intent: affirm
+      - action: action_create_reservation
+
+  - story: Otkazivanje rezervacije igračke
+    steps:
+      - intent: reserve_toy
+      - action: action_extract_toy
+      - action: utter_ask_quantity
+
+      - intent: reservation_count
+      - action: action_select_quantity
+      - action: action_list_reservation
+      - action: utter_confirm_reservation
+
+      - intent: deny
+      - action: utter_reservation_canceled

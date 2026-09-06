@@ -1,0 +1,60 @@
+<div class="card login">
+  <div class="card-header">
+    <h5 class="mb-0">
+      <i class="fa-solid fa-right-to-bracket"></i> Prijava
+    </h5>
+  </div>
+
+  <div class="card-body">
+    <form [formGroup]="form" (ngSubmit)="onSubmit()">
+      <div class="mb-3">
+        <label for="email" class="form-label">Email adresa</label>
+        <input
+          type="email"
+          class="form-control"
+          id="email"
+          formControlName="email"
+          autocomplete="email"
+        >
+
+        @if (
+          form.controls['email'].invalid &&
+          form.controls['email'].touched
+        ) {
+          <div class="text-danger mt-1">
+            Unesite ispravnu email adresu.
+          </div>
+        }
+      </div>
+
+      <div class="mb-3">
+        <label for="password" class="form-label">Lozinka</label>
+        <input
+          type="password"
+          class="form-control"
+          id="password"
+          formControlName="password"
+          autocomplete="current-password"
+        >
+
+        @if (
+          form.controls['password'].invalid &&
+          form.controls['password'].touched
+        ) {
+          <div class="text-danger mt-1">
+            Lozinka je obavezna.
+          </div>
+        }
+      </div>
+
+      <button type="submit" class="btn btn-primary">
+        <i class="fa-solid fa-right-to-bracket"></i> Prijavi se
+      </button>
+    </form>
+  </div>
+
+  <div class="card-footer text-center">
+    Nemate nalog?
+    <a routerLink="/signup">Registrujte se</a>
+  </div>
+</div>

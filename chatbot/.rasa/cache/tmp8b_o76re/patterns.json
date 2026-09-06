@@ -1,0 +1,50 @@
+[
+  {
+    "name": "count_criteria",
+    "pattern": "\\b([1-9]|10)\\b"
+  },
+  {
+    "name": "search_criteria",
+    "pattern": "(?i)(?<=igračke za ).+"
+  },
+  {
+    "name": "search_criteria",
+    "pattern": "(?i)(?<=imate li ).+"
+  },
+  {
+    "name": "search_criteria",
+    "pattern": "(?i)(?<=pretraži ).+"
+  },
+  {
+    "name": "search_criteria",
+    "pattern": "(?i)(?<=pronađi ).+"
+  },
+  {
+    "name": "search_criteria",
+    "pattern": "(?i)(?<=search toys for ).+"
+  },
+  {
+    "name": "search_criteria",
+    "pattern": "(?i)(?<=toys like ).+"
+  },
+  {
+    "name": "toy_criteria",
+    "pattern": "(?i)(?<=reserve toy ).+"
+  },
+  {
+    "name": "toy_criteria",
+    "pattern": "(?i)(?<=rezervacija za ).+"
+  },
+  {
+    "name": "toy_criteria",
+    "pattern": "(?i)(?<=rezervišem ).+"
+  },
+  {
+    "name": "toy_criteria",
+    "pattern": "(?i)(?<=rezerviši ).+"
+  },
+  {
+    "name": "toy_criteria",
+    "pattern": "(?i)(?<=rezerviši igračku ).+"
+  }
+]

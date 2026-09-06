@@ -1,3 +1,189 @@
-<p>{{title()}}</p>
+<nav class="navbar navbar-expand-lg toy-navbar sticky-top">
+  <div class="container">
+    <a class="navbar-brand toy-brand" routerLink="/">
+      <span class="brand-icon">
+        <i class="fa-solid fa-puzzle-piece"></i>
+      </span>
 
-<router-outlet />
+      <span class="brand-name">
+        Toy<span>Store</span>
+      </span>
+    </a>
+
+    <button
+      class="navbar-toggler border-0 shadow-none"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#mainNavigation"
+      aria-controls="mainNavigation"
+      aria-expanded="false"
+      aria-label="Otvori navigaciju"
+    >
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="mainNavigation">
+      <ul class="navbar-nav mx-auto">
+        <li class="nav-item">
+          <a
+            class="nav-link toy-nav-link"
+            routerLink="/"
+            routerLinkActive="active"
+            [routerLinkActiveOptions]="{ exact: true }"
+          >
+            <i class="fa-solid fa-house"></i>
+            Početna
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a
+            class="nav-link toy-nav-link"
+            routerLink="/about"
+            routerLinkActive="active"
+          >
+            <i class="fa-solid fa-circle-info"></i>
+            O nama
+          </a>
+        </li>
+
+        @if (hasAuth()) {
+          <li class="nav-item">
+            <a
+              class="nav-link toy-nav-link"
+              routerLink="/cart"
+              routerLinkActive="active"
+            >
+              <i class="fa-solid fa-basket-shopping"></i>
+              Korpa
+            </a>
+          </li>
+
+          <li class="nav-item">
+            <a
+              class="nav-link toy-nav-link"
+              routerLink="/profile"
+              routerLinkActive="active"
+            >
+              <i class="fa-solid fa-user"></i>
+              Profil
+            </a>
+          </li>
+        }
+      </ul>
+
+      <div class="nav-actions">
+        @if (hasAuth()) {
+          <div class="user-chip">
+            <span class="user-avatar">
+              <i class="fa-solid fa-user"></i>
+            </span>
+            <span>{{ getUserName() }}</span>
+          </div>
+
+          <button
+            type="button"
+            class="btn logout-button"
+            (click)="doLogout()"
+          >
+            <i class="fa-solid fa-arrow-right-from-bracket"></i>
+            Odjava
+          </button>
+        } @else {
+          <a
+            class="btn login-button"
+            routerLink="/login"
+          >
+            Prijava
+          </a>
+
+          <a
+            class="btn signup-button"
+            routerLink="/signup"
+          >
+            <i class="fa-solid fa-user-plus"></i>
+            Registracija
+          </a>
+        }
+      </div>
+    </div>
+  </div>
+</nav>
+
+<div class="container">
+  <router-outlet />
+
+  <div class="chatbot-container position-fixed bottom-0 end-0 p-3">
+    @if (!isChatVisible) {
+      <button
+        type="button"
+        class="btn btn-primary rounded-circle p-3"
+        aria-label="Otvori asistenta"
+        (click)="toggleChat()"
+      >
+        <i class="fa-solid fa-comments"></i>
+      </button>
+    } @else {
+      <div class="chatbox card chatbox-content">
+        <div class="card-header d-flex justify-content-between">
+          <span class="fw-bold">
+            <i class="fa-solid fa-robot"></i> Toy Assistant
+          </span>
+
+          <button
+            type="button"
+            class="btn-close"
+            aria-label="Zatvori"
+            (click)="toggleChat()"
+          ></button>
+        </div>
+
+        <div class="card-body chat-body">
+          @for (msg of messages; track $index) {
+            <div class="message mb-2">
+              @if (msg.type === 'user') {
+                <div class="text-end">
+                  <div class="badge bg-primary text-white msg-content">
+                    {{ msg.text }}
+                  </div>
+                </div>
+              }
+
+              @if (msg.type === 'bot') {
+                <div class="text-start">
+                  <div
+                    class="badge bg-secondary text-white msg-content text-start"
+                    [innerHTML]="msg.text"
+                  ></div>
+                </div>
+              }
+
+              @if (msg.type === 'error') {
+                <div class="text-start">
+                  <div class="badge bg-danger text-white msg-content">
+                    {{ msg.text }}
+                  </div>
+                </div>
+              }
+            </div>
+          }
+        </div>
+
+        <div class="card-footer">
+          <input
+            type="text"
+            class="form-control"
+            placeholder="Unesite poruku..."
+            [(ngModel)]="userMessage"
+            [disabled]="waitingForResponse"
+            (keyup.enter)="sendUserMessage()"
+          >
+        </div>
+      </div>
+    }
+  </div>
+
+  <footer class="text-center mt-4 mb-3">
+    <p>&copy; {{ year }} Toy Store – Interakcija čovek–računar</p>
+  </footer>
+</div>

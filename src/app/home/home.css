@@ -1,0 +1,31 @@
+.toys {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  justify-content: center;
+}
+
+.toy-card {
+  width: 15rem;
+}
+
+.toy-image {
+  height: 220px;
+  object-fit: contain;
+  background-color: white;
+  padding: 10px;
+}
+
+.toy-description {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+}
+
+@media only screen and (max-width: 576px) {
+  .toy-card {
+    width: 100%;
+  }
+}

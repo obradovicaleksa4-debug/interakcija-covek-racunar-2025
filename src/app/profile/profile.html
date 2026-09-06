@@ -1,0 +1,179 @@
+@if (activeUser()) {
+  <div class="card mb-4">
+    <div class="card-header d-flex justify-content-between align-items-center">
+      <h5 class="mb-0">
+        <i class="fa-solid fa-address-card"></i> Korisnički profil
+      </h5>
+
+      @if (!editing()) {
+        <button
+          type="button"
+          class="btn btn-sm btn-primary"
+          (click)="startEditing()"
+        >
+          <i class="fa-solid fa-pen"></i>
+          Izmeni podatke
+        </button>
+      }
+    </div>
+
+    @if (!editing()) {
+      <div class="card-body">
+        <div class="row">
+          <div class="col-12 col-md-6">
+            <table class="table table-striped">
+              <tbody>
+                <tr>
+                  <th scope="row">Ime:</th>
+                  <td>{{ activeUser()?.firstName }}</td>
+                </tr>
+                <tr>
+                  <th scope="row">Prezime:</th>
+                  <td>{{ activeUser()?.lastName }}</td>
+                </tr>
+                <tr>
+                  <th scope="row">Email:</th>
+                  <td>{{ activeUser()?.email }}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="col-12 col-md-6">
+            <table class="table table-striped">
+              <tbody>
+                <tr>
+                  <th scope="row">Telefon:</th>
+                  <td>{{ activeUser()?.phone }}</td>
+                </tr>
+                <tr>
+                  <th scope="row">Adresa:</th>
+                  <td>{{ activeUser()?.address }}</td>
+                </tr>
+               <tr>
+                    <th scope="row">Lozinka:</th>
+                     <td>••••••••</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    } @else {
+      <div class="card-body">
+        <form [formGroup]="form" (ngSubmit)="saveProfile()">
+          <div class="row">
+            <div class="col-12 col-md-6 mb-3">
+              <label for="firstName" class="form-label">Ime</label>
+              <input
+                type="text"
+                class="form-control"
+                id="firstName"
+                formControlName="firstName"
+              >
+            </div>
+
+            <div class="col-12 col-md-6 mb-3">
+              <label for="lastName" class="form-label">Prezime</label>
+              <input
+                type="text"
+                class="form-control"
+                id="lastName"
+                formControlName="lastName"
+              >
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label for="profileEmail" class="form-label">
+              Email adresa
+            </label>
+            <input
+              type="email"
+              class="form-control"
+              id="profileEmail"
+              formControlName="email"
+            >
+          </div>
+
+          <div class="mb-3">
+            <label for="profilePhone" class="form-label">Telefon</label>
+            <input
+              type="tel"
+              class="form-control"
+              id="profilePhone"
+              formControlName="phone"
+            >
+          </div>
+
+          <div class="mb-3">
+            <label for="profileAddress" class="form-label">Adresa</label>
+            <input
+              type="text"
+              class="form-control"
+              id="profileAddress"
+              formControlName="address"
+            >
+          </div>
+
+          <div class="mb-3">
+            <label for="profilePassword" class="form-label">Lozinka</label>
+            <input
+              type="password"
+              class="form-control"
+              id="profilePassword"
+              formControlName="password"
+            >
+          </div>
+
+          <button type="submit" class="btn btn-success">
+            <i class="fa-solid fa-floppy-disk"></i>
+            Sačuvaj
+          </button>
+
+          <button
+            type="button"
+            class="btn btn-secondary ms-2"
+            (click)="cancelEditing()"
+          >
+            Odustani
+          </button>
+        </form>
+      </div>
+    }
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <h5 class="mb-0">
+        <i class="fa-solid fa-chart-simple"></i>
+        Pregled rezervacija
+      </h5>
+    </div>
+
+    <div class="card-body">
+      <div class="row text-center">
+        <div class="col-12 col-md-6 mb-3 mb-md-0">
+          <div class="border rounded p-3">
+            <h3>{{ getReservationCount() }}</h3>
+            <p class="mb-0">Ukupno rezervacija</p>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-6">
+          <div class="border rounded p-3">
+            <h3>{{ getActiveReservationCount() }}</h3>
+            <p class="mb-0">Aktivne rezervacije</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card-footer">
+      <a routerLink="/cart" class="btn btn-primary">
+        <i class="fa-solid fa-cart-shopping"></i>
+        Otvori korpu rezervacija
+      </a>
+    </div>
+  </div>
+}

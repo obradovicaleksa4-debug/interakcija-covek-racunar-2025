@@ -1,0 +1,14 @@
+.toy-details-image {
+  width: 100%;
+  max-height: 500px;
+  object-fit: contain;
+  background-color: white;
+  padding: 20px;
+  border-radius: 8px;
+}
+
+.review:last-child {
+  border-bottom: none !important;
+  margin-bottom: 0 !important;
+  padding-bottom: 0 !important;
+}

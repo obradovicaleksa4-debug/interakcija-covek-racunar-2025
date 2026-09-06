@@ -1,0 +1,36 @@
+[
+  {
+    "tag_name": "entity",
+    "ids_to_tags": {
+      "1": "B-count_criteria",
+      "2": "I-count_criteria",
+      "3": "L-count_criteria",
+      "4": "U-count_criteria",
+      "5": "B-search_criteria",
+      "6": "I-search_criteria",
+      "7": "L-search_criteria",
+      "8": "U-search_criteria",
+      "9": "B-toy_criteria",
+      "10": "I-toy_criteria",
+      "11": "L-toy_criteria",
+      "12": "U-toy_criteria",
+      "0": "O"
+    },
+    "tags_to_ids": {
+      "B-count_criteria": 1,
+      "I-count_criteria": 2,
+      "L-count_criteria": 3,
+      "U-count_criteria": 4,
+      "B-search_criteria": 5,
+      "I-search_criteria": 6,
+      "L-search_criteria": 7,
+      "U-search_criteria": 8,
+      "B-toy_criteria": 9,
+      "I-toy_criteria": 10,
+      "L-toy_criteria": 11,
+      "U-toy_criteria": 12,
+      "O": 0
+    },
+    "num_tags": 13
+  }
+]

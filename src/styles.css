@@ -1,1 +1,197 @@
-/* You can add global styles to this file, and also import other style files */
+@import 'bootstrap/dist/css/bootstrap.min.css';
+@import '@fortawesome/fontawesome-free/css/all.min.css';
+
+:root {
+  --mint-light: #e8f8f2;
+  --mint: #73cdb0;
+  --mint-dark: #319b7a;
+  --orange-light: #fff0e3;
+  --orange: #ff9f68;
+  --orange-dark: #e9783c;
+  --cream: #fffaf5;
+  --text-main: #29423b;
+  --text-muted: #6d7f79;
+  --white: #ffffff;
+  --border: #dcece6;
+  --shadow: 0 12px 35px rgba(55, 111, 93, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  color: var(--text-main);
+  font-family:
+    Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  background:
+    radial-gradient(circle at top left, #dff8ef 0, transparent 32%),
+    radial-gradient(circle at top right, #ffe8d4 0, transparent 30%),
+    linear-gradient(135deg, #f8fffc 0%, #fffaf5 100%);
+  background-attachment: fixed;
+}
+
+a {
+  color: var(--mint-dark);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--orange-dark);
+}
+
+.card {
+  overflow: hidden;
+  border: 1px solid rgba(115, 205, 176, 0.22);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: var(--shadow);
+}
+
+.card-header {
+  padding: 18px 22px;
+  color: var(--text-main);
+  background:
+    linear-gradient(
+      135deg,
+      rgba(232, 248, 242, 0.95),
+      rgba(255, 240, 227, 0.8)
+    );
+  border-bottom: 1px solid var(--border);
+}
+
+.card-body {
+  padding: 22px;
+}
+
+.card-footer {
+  padding: 16px 22px;
+  background: var(--cream);
+  border-top: 1px solid var(--border);
+}
+
+.btn {
+  border-radius: 12px;
+  font-weight: 600;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+.btn-primary {
+  color: white;
+  background-color: var(--mint-dark);
+  border-color: var(--mint-dark);
+  box-shadow: 0 6px 16px rgba(49, 155, 122, 0.2);
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+  color: white;
+  background-color: #278568;
+  border-color: #278568;
+}
+
+.btn-success {
+  color: white;
+  background-color: var(--orange);
+  border-color: var(--orange);
+  box-shadow: 0 6px 16px rgba(255, 159, 104, 0.25);
+}
+
+.btn-success:hover,
+.btn-success:focus {
+  color: white;
+  background-color: var(--orange-dark);
+  border-color: var(--orange-dark);
+}
+
+.btn-secondary {
+  color: var(--text-main);
+  background-color: #edf4f1;
+  border-color: #d7e6e0;
+}
+
+.btn-danger {
+  background-color: #e86f6f;
+  border-color: #e86f6f;
+}
+
+.form-control,
+.form-select {
+  min-height: 44px;
+  color: var(--text-main);
+  background-color: white;
+  border: 1px solid #cfe5dd;
+  border-radius: 12px;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--mint);
+  box-shadow: 0 0 0 4px rgba(115, 205, 176, 0.2);
+}
+
+.input-group-text {
+  color: var(--mint-dark);
+  background-color: var(--mint-light);
+  border: 1px solid #cfe5dd;
+  border-radius: 12px;
+}
+
+.table {
+  --bs-table-bg: transparent;
+  --bs-table-color: var(--text-main);
+  --bs-table-striped-bg: rgba(232, 248, 242, 0.55);
+  --bs-table-border-color: var(--border);
+}
+
+.text-muted {
+  color: var(--text-muted) !important;
+}
+
+.alert-info {
+  color: #256f5b;
+  background-color: var(--mint-light);
+  border-color: #bce7d8;
+  border-radius: 14px;
+}
+
+.badge.bg-primary {
+  background-color: var(--mint-dark) !important;
+}
+
+.badge.bg-success {
+  background-color: var(--mint-dark) !important;
+}
+
+.login {
+  max-width: 620px;
+  margin-right: auto;
+  margin-left: auto;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-weight: 700;
+}
+
+@media only screen and (max-width: 576px) {
+  .card-body,
+  .card-header,
+  .card-footer {
+    padding: 16px;
+  }
+}

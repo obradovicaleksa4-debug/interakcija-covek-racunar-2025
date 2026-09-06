@@ -1,0 +1,66 @@
+version: "3.1"
+
+rules:
+  - rule: Pozdrav korisniku
+    steps:
+      - intent: greet
+      - action: utter_greet
+
+  - rule: Pozdrav na kraju razgovora
+    steps:
+      - intent: goodbye
+      - action: utter_goodbye
+
+  - rule: Predstavljanje asistenta
+    steps:
+      - intent: bot_challenge
+      - action: utter_iamabot
+
+  - rule: Preporuka igračaka
+    steps:
+      - intent: latest_toys
+      - action: action_latest_toys
+
+  - rule: Pretraga igračaka
+    steps:
+      - intent: search_toys
+      - action: action_search_toys
+
+  - rule: Prikaz tipova igračaka
+    steps:
+      - intent: type_list
+      - action: action_type_list
+
+  - rule: Prikaz uzrasnih grupa
+    steps:
+      - intent: age_group_list
+      - action: action_age_group_list
+
+  - rule: Prikaz ciljnih grupa
+    steps:
+      - intent: target_group_list
+      - action: action_target_group_list
+
+  - rule: Neprepoznata poruka
+    steps:
+      - intent: nlu_fallback
+      - action: utter_default
+      
+  - rule: Nastavi rezervaciju nakon unosa količine
+    steps:
+      - intent: reservation_count
+      - action: action_select_quantity
+      - action: action_list_reservation
+      - action: utter_confirm_reservation
+
+  - rule: Potvrdi rezervaciju
+    steps:
+      - action: utter_confirm_reservation
+      - intent: affirm
+      - action: action_create_reservation
+
+  - rule: Otkaži rezervaciju
+    steps:
+      - action: utter_confirm_reservation
+      - intent: deny
+      - action: utter_reservation_canceled

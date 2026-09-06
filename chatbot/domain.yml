@@ -1,0 +1,116 @@
+version: "3.1"
+
+intents:
+  - greet
+  - goodbye
+  - affirm
+  - deny
+  - bot_challenge
+  - latest_toys
+  - search_toys
+  - type_list
+  - age_group_list
+  - target_group_list
+  - reserve_toy
+  - reservation_count
+  - nlu_fallback
+
+entities:
+  - search_criteria
+  - toy_criteria
+  - count_criteria
+
+slots:
+  search_criteria:
+    type: text
+    influence_conversation: true
+    mappings:
+      - type: from_entity
+        entity: search_criteria
+
+  toy_criteria:
+    type: text
+    influence_conversation: true
+    mappings:
+      - type: from_entity
+        entity: toy_criteria
+
+  count_criteria:
+    type: text
+    influence_conversation: true
+    mappings:
+      - type: from_entity
+        entity: count_criteria
+
+  toy_id:
+    type: text
+    influence_conversation: true
+    mappings:
+      - type: custom
+
+  toy_permalink:
+    type: text
+    influence_conversation: true
+    mappings:
+      - type: custom
+
+  toy_name:
+    type: text
+    influence_conversation: true
+    mappings:
+      - type: custom
+
+  toy_price:
+    type: text
+    influence_conversation: true
+    mappings:
+      - type: custom
+
+  toy_image_url:
+    type: text
+    influence_conversation: true
+    mappings:
+      - type: custom
+
+  reservation_quantity:
+    type: text
+    influence_conversation: true
+    mappings:
+      - type: custom
+
+responses:
+  utter_greet:
+    - text: "Zdravo! Ja sam Toy Assistant. Kako mogu da vam pomognem?"
+
+  utter_goodbye:
+    - text: "Doviđenja! Vidimo se uskoro."
+
+  utter_iamabot:
+    - text: "Ja sam virtuelni asistent prodavnice igračaka."
+
+  utter_ask_quantity:
+    - text: "Koliko komada želite da rezervišete?"
+
+  utter_confirm_reservation:
+    - text: "Da li potvrđujete ovu rezervaciju?"
+
+  utter_reservation_canceled:
+    - text: "Rezervacija je otkazana."
+
+  utter_default:
+    - text: "Nisam razumeo poruku. Možete li je napisati na drugi način?"
+
+actions:
+  - action_latest_toys
+  - action_search_toys
+  - action_type_list
+  - action_age_group_list
+  - action_target_group_list
+  - action_extract_toy
+  - action_select_quantity
+  - action_list_reservation
+  - action_create_reservation
+
+session_config:
+  session_expiration_time: 60
+  carry_over_slots_to_new_session: true

@@ -1,0 +1,232 @@
+<div class="card">
+  <div class="card-header">
+    <h5 class="mb-0">
+      <i class="fa-solid fa-cart-shopping"></i>
+      Korpa rezervacija
+    </h5>
+  </div>
+
+  @if (activeUser() && activeUser()!.data.length > 0) {
+    <div class="card-body">
+      <div class="table-responsive">
+        <table class="table align-middle">
+          <thead>
+            <tr>
+              <th>Igračka</th>
+              <th>Podaci</th>
+              <th>Cena</th>
+              <th>Količina</th>
+              <th>Ukupno</th>
+              <th>Status</th>
+              <th>Opcije</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            @for (
+              reservation of activeUser()!.data;
+              track reservation.reservationId
+            ) {
+              <tr>
+                <td>
+                  <img
+                    [src]="getImageUrl(reservation.imageUrl)"
+                    [alt]="reservation.toyName"
+                    class="cart-image"
+                  >
+
+                  <div class="mt-2">
+                    <a [routerLink]="`/toy/${reservation.toyPermalink}`">
+                      {{ reservation.toyName }}
+                    </a>
+                  </div>
+                </td>
+
+                <td>
+                  <small>
+                    <strong>Opis:</strong>
+                    {{ reservation.toyDescription }}
+                    <br>
+
+                    <strong>Uzrast:</strong>
+                    {{ reservation.ageGroup }}
+                    <br>
+
+                    <strong>Ciljna grupa:</strong>
+                    {{ reservation.targetGroup }}
+                    <br>
+
+                    <strong>Proizvedeno:</strong>
+                    {{ reservation.productionDate }}
+                    <br>
+
+                    <strong>Rezervisano:</strong>
+                    {{ reservation.reservationDate.substring(0, 10) }}
+                  </small>
+                </td>
+
+                <td>{{ reservation.price }} RSD</td>
+
+                <td>
+                  @if (reservation.status === 'reserved') {
+                    <div class="btn-group">
+                      <button
+                        type="button"
+                        class="btn btn-sm btn-secondary"
+                        [disabled]="reservation.quantity <= 1"
+                        (click)="decreaseQuantity(reservation)"
+                      >
+                        <i class="fa-solid fa-minus"></i>
+                      </button>
+
+                      <button
+                        type="button"
+                        class="btn btn-sm btn-outline-secondary"
+                        disabled
+                      >
+                        {{ reservation.quantity }}
+                      </button>
+
+                      <button
+                        type="button"
+                        class="btn btn-sm btn-secondary"
+                        [disabled]="reservation.quantity >= 10"
+                        (click)="increaseQuantity(reservation)"
+                      >
+                        <i class="fa-solid fa-plus"></i>
+                      </button>
+                    </div>
+                  } @else {
+                    {{ reservation.quantity }}
+                  }
+                </td>
+
+                <td>{{ reservation.totalPrice }} RSD</td>
+
+                <td>
+                  @if (reservation.status === 'reserved') {
+                    <span class="badge bg-primary">
+                      {{ statusMap[reservation.status] }}
+                    </span>
+                  }
+
+                  @if (reservation.status === 'arrived') {
+                    <span class="badge bg-success">
+                      {{ statusMap[reservation.status] }}
+                    </span>
+                  }
+
+                  @if (reservation.status === 'canceled') {
+                    <span class="badge bg-danger">
+                      {{ statusMap[reservation.status] }}
+                    </span>
+                  }
+                </td>
+
+                <td>
+                  @if (reservation.status === 'reserved') {
+                    <div class="d-grid gap-2">
+                      <button
+                        type="button"
+                        class="btn btn-sm btn-success"
+                        (click)="markAsArrived(reservation)"
+                      >
+                        <i class="fa-solid fa-box-open"></i>
+                        Pristiglo
+                      </button>
+
+                      <button
+                        type="button"
+                        class="btn btn-sm btn-danger"
+                        (click)="cancel(reservation)"
+                      >
+                        <i class="fa-solid fa-ban"></i>
+                        Otkaži
+                      </button>
+                    </div>
+                  }
+
+                  @if (reservation.status === 'arrived') {
+                    <div class="review-form">
+                      <label
+                        [for]="'rating-' + reservation.reservationId"
+                        class="form-label"
+                      >
+                        Ocena
+                      </label>
+
+                      <select
+                        class="form-select form-select-sm mb-2"
+                        [id]="'rating-' + reservation.reservationId"
+                        [(ngModel)]="
+                          reviewData[reservation.reservationId].rating
+                        "
+                      >
+                        <option [ngValue]="1">1</option>
+                        <option [ngValue]="2">2</option>
+                        <option [ngValue]="3">3</option>
+                        <option [ngValue]="4">4</option>
+                        <option [ngValue]="5">5</option>
+                      </select>
+
+                      <textarea
+                        class="form-control form-control-sm mb-2"
+                        rows="2"
+                        placeholder="Napišite recenziju"
+                        [(ngModel)]="
+                          reviewData[reservation.reservationId].review
+                        "
+                      ></textarea>
+
+                      <div class="d-grid gap-2">
+                        <button
+                          type="button"
+                          class="btn btn-sm btn-warning"
+                          (click)="saveReview(reservation)"
+                        >
+                          <i class="fa-solid fa-star"></i>
+                          Sačuvaj recenziju
+                        </button>
+
+                        <button
+                          type="button"
+                          class="btn btn-sm btn-danger"
+                          (click)="deleteReservation(reservation)"
+                        >
+                          <i class="fa-solid fa-trash"></i>
+                          Ukloni
+                        </button>
+                      </div>
+                    </div>
+                  }
+
+                  @if (reservation.status === 'canceled') {
+                    <span class="text-muted">
+                      Rezervacija je otkazana.
+                    </span>
+                  }
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card-footer text-end">
+      <strong>
+        Ukupna cena aktivnih rezervacija:
+        {{ getTotalPrice() }} RSD
+      </strong>
+    </div>
+  } @else {
+    <div class="card-body text-center">
+      <i class="fa-solid fa-cart-shopping fa-3x text-muted mb-3"></i>
+      <p>Korpa rezervacija je prazna.</p>
+
+      <a routerLink="/" class="btn btn-primary">
+        Pregledaj igračke
+      </a>
+    </div>
+  }
+</div>

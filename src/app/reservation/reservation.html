@@ -1,0 +1,110 @@
+@if (toy()) {
+  <nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item">
+        <a routerLink="/">Početna</a>
+      </li>
+
+      <li class="breadcrumb-item">
+        <a [routerLink]="`/toy/${toy()?.permalink}`">
+          {{ toy()?.name }}
+        </a>
+      </li>
+
+      <li class="breadcrumb-item active" aria-current="page">
+        Rezervacija
+      </li>
+    </ol>
+  </nav>
+
+  <div class="row g-4">
+    <div class="col-12 col-md-4">
+      <img
+        [src]="getImageUrl(toy()!.imageUrl)"
+        [alt]="toy()?.name"
+        class="img-fluid reservation-image"
+      >
+    </div>
+
+    <div class="col-12 col-md-8">
+      <div class="card">
+        <form [formGroup]="form" (ngSubmit)="onSubmit()">
+          <div class="card-header">
+            <h5 class="mb-0">
+              <i class="fa-solid fa-cart-plus"></i>
+              Rezervacija: {{ toy()?.name }}
+            </h5>
+          </div>
+
+          <div class="card-body">
+            <p>{{ toy()?.description }}</p>
+
+            <table class="table table-striped">
+              <tbody>
+                <tr>
+                  <th scope="row">Tip:</th>
+                  <td>{{ toy()?.type?.name }}</td>
+                </tr>
+                <tr>
+                  <th scope="row">Starosna grupa:</th>
+                  <td>{{ toy()?.ageGroup?.name }}</td>
+                </tr>
+                <tr>
+                  <th scope="row">Pojedinačna cena:</th>
+                  <td>{{ toy()?.price }} RSD</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <div class="mb-3">
+              <label for="quantity" class="form-label">
+                Količina
+              </label>
+              <input
+                type="number"
+                class="form-control"
+                id="quantity"
+                min="1"
+                max="10"
+                formControlName="quantity"
+              >
+
+              @if (
+                form.controls['quantity'].invalid &&
+                form.controls['quantity'].touched
+              ) {
+                <div class="text-danger mt-1">
+                  Unesite količinu između 1 i 10.
+                </div>
+              }
+            </div>
+
+            <div class="alert alert-info mb-0">
+              <strong>Ukupna cena:</strong>
+              {{ getTotalPrice() }} RSD
+            </div>
+          </div>
+
+          <div class="card-footer">
+            <button type="submit" class="btn btn-success">
+              <i class="fa-solid fa-cart-shopping"></i>
+              Dodaj u korpu
+            </button>
+
+            <a
+              class="btn btn-secondary ms-2"
+              [routerLink]="`/toy/${toy()?.permalink}`"
+            >
+              Odustani
+            </a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+} @else {
+  <div class="text-center py-5">
+    <div class="spinner-border text-primary" role="status"></div>
+    <p class="mt-3">Učitavanje igračke...</p>
+  </div>
+}

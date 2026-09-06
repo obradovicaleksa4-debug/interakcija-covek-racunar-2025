@@ -1,0 +1,168 @@
+version: "3.1"
+
+nlu:
+  - intent: greet
+    examples: |
+      - zdravo
+      - ćao
+      - dobar dan
+      - dobro jutro
+      - dobro veče
+      - pozdrav
+      - hello
+      - hi
+
+  - intent: goodbye
+    examples: |
+      - doviđenja
+      - vidimo se
+      - ćao, vidimo se
+      - prijatno
+      - hvala i doviđenja
+      - goodbye
+      - bye
+
+  - intent: affirm
+    examples: |
+      - da
+      - može
+      - potvrđujem
+      - u redu
+      - slažem se
+      - naravno
+      - yes
+      - confirm
+
+  - intent: deny
+    examples: |
+      - ne
+      - odustajem
+      - otkaži
+      - ne želim
+      - nemoj
+      - ne potvrđujem
+      - no
+      - cancel
+
+  - intent: bot_challenge
+    examples: |
+      - da li si robot
+      - da li si bot
+      - ko si ti
+      - da li razgovaram sa čovekom
+      - jesi li virtuelni asistent
+      - are you a bot
+
+  - intent: latest_toys
+    examples: |
+      - preporuči mi neke igračke
+      - prikaži mi najnovije igračke
+      - koje igračke preporučuješ
+      - šta imate novo
+      - pokaži mi neke igračke
+      - želim preporuku
+      - imate li nove igračke
+      - koje igračke imate
+      - igračke
+      - preporuke
+      - recommend toys
+      - show me some toys
+
+  - intent: search_toys
+    examples: |
+      - pretraži igračke za [lego](search_criteria)
+      - pronađi igračke za [lutku](search_criteria)
+      - prikaži igračke za [decu](search_criteria)
+      - pronađi [automobil](search_criteria)
+      - pretraži [slagalice](search_criteria)
+      - tražim igračku [robot](search_criteria)
+      - imate li [barbie](search_criteria)
+      - pokaži mi [edukativne igračke](search_criteria)
+      - pronađi igračke tipa [konstruktor](search_criteria)
+      - search toys for [lego](search_criteria)
+      - find toys for [children](search_criteria)
+      - toys like [robot](search_criteria)
+
+  - regex: search_criteria
+    examples: |
+      - (?i)(?<=igračke za ).+
+      - (?i)(?<=pronađi ).+
+      - (?i)(?<=pretraži ).+
+      - (?i)(?<=imate li ).+
+      - (?i)(?<=search toys for ).+
+      - (?i)(?<=toys like ).+
+
+  - intent: type_list
+    examples: |
+      - prikaži sve tipove igračaka
+      - koji tipovi igračaka postoje
+      - pokaži mi kategorije
+      - koje kategorije imate
+      - lista tipova igračaka
+      - tipovi
+      - kategorije
+      - show toy types
+
+  - intent: age_group_list
+    examples: |
+      - prikaži uzrasne grupe
+      - koje uzrasne grupe postoje
+      - za koji uzrast imate igračke
+      - lista uzrasnih grupa
+      - pokaži uzraste
+      - uzrasne grupe
+      - uzrast
+      - show age groups
+
+  - intent: target_group_list
+    examples: |
+      - prikaži ciljne grupe
+      - koje ciljne grupe postoje
+      - imate li igračke za dečake
+      - imate li igračke za devojčice
+      - igračke za sve
+      - lista ciljnih grupa
+      - ciljne grupe
+      - show target groups
+
+  - intent: reserve_toy
+    examples: |
+      - rezerviši igračku [lego](toy_criteria)
+      - rezerviši [barbie](toy_criteria)
+      - želim da rezervišem [robota](toy_criteria)
+      - napravi rezervaciju za [automobil](toy_criteria)
+      - hoću da rezervišem [slagalicu](toy_criteria)
+      - izaberi igračku [meda](toy_criteria)
+      - rezervacija za [edukativnu igračku](toy_criteria)
+      - reserve toy [lego](toy_criteria)
+
+  - regex: toy_criteria
+    examples: |
+      - (?i)(?<=rezerviši igračku ).+
+      - (?i)(?<=rezerviši ).+
+      - (?i)(?<=rezervišem ).+
+      - (?i)(?<=rezervacija za ).+
+      - (?i)(?<=reserve toy ).+
+
+  - intent: reservation_count
+    examples: |
+      - želim [1](count_criteria) komad
+      - želim [2](count_criteria) komada
+      - rezerviši [3](count_criteria)
+      - uzimam [4](count_criteria)
+      - količina je [2](count_criteria)
+      - hoću [5](count_criteria) komada
+      - [1](count_criteria)
+      - [2](count_criteria)
+      - [3](count_criteria)
+      - [4](count_criteria)
+      - [5](count_criteria)
+      - [6](count_criteria)
+      - [7](count_criteria)
+      - [8](count_criteria)
+      - [9](count_criteria)
+      - [10](count_criteria)
+
+  - regex: count_criteria
+    examples: |
+      - \b([1-9]|10)\b
